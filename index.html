@@ -144,7 +144,6 @@
 .ai-model-comparison tbody td{line-height:1.6;overflow-wrap:anywhere}
 .ai-model-comparison .resource-action{width:100%;padding:10px 12px;font-size:28px;text-align:center}
 .ai-compare-scrollhint{display:none}
-.ai-source-links a{color:#235d47;text-underline-offset:4px}
 @media(max-width:1050px){.resource-panel-body .ai-compare-scrollhint{display:block;margin:0 0 16px;color:#435b50;font-size:28px}}
 
 .task-example{min-width:0;margin-top:26px;border:2px solid #bdd0bf;border-radius:18px;background:#f2f7f1;overflow:hidden}
@@ -222,9 +221,7 @@ function createAIComparison(){
  ];
  rows.forEach(row=>{const tr=el('tr',row[0]==='入門切入點'?'memory-row':'');row.forEach((value,j)=>{const cell=el(j===0?'th':'td');if(j===0)cell.scope='row';if(Array.isArray(value))cell.append(createResourceLink(value[0],value[1]));else cell.textContent=value;tr.append(cell)});tbody.append(tr)});
  const tfoot=el('tfoot'),footRow=el('tr'),foot=el('td','','上列情境是入門練習建議，三者的功能有許多重疊；功能與可用額度依方案及帳號而異。');foot.colSpan=4;footRow.append(foot);tfoot.append(footRow);table.append(thead,tbody,tfoot);wrap.append(table);
- const sources=el('p','resource-credit ai-source-links','官方說明：');
- [['Gemini','https://gemini.google/about/'],['ChatGPT','https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview'],['Claude','https://claude.com/product/overview']].forEach(([name,url],i)=>{if(i)sources.append(document.createTextNode(' · '));const a=el('a','',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name+' 官方功能說明（另開新分頁）');sources.append(a)});
- body.append(wrap,sources);return section
+ body.append(wrap);return section
 }
 function createTools(){const box=el('section','tools');box.id='tools-resources';box.setAttribute('aria-label','工具與延伸資源');box.append(el('h2','','工具與延伸資源'));const panels=el('div','resource-panels');const {section,body}=createResourcePanel(2,'三種 AI 簡報工具怎麼選？','green','tool-comparison');const wrap=el('div','comparison');const table=el('table');table.setAttribute('aria-label','NotebookLM、Gamma、Canva AI工具比較');const thead=el('thead'),header=el('tr');DATA.comparison[0].forEach(text=>{const th=el('th','',text);th.scope='col';header.append(th)});thead.append(header);const tbody=el('tbody');[['記憶口訣','重資料','重效率','重設計'],...DATA.comparison.slice(1)].forEach((r,i)=>{const tr=el('tr',i===0?'memory-row':'');r.forEach((text,ci)=>{const cell=el(ci===0?'th':'td','',text);if(ci===0)cell.scope='row';tr.append(cell)});tbody.append(tr)});const tfoot=el('tfoot'),footRow=el('tr'),footCell=el('td','comparison-footnote','編輯提醒：圖片式投影片不等於可逐字編輯的文字圖層。');footCell.colSpan=4;footRow.append(footCell);tfoot.append(footRow);table.append(thead,tbody,tfoot);wrap.append(table);body.append(wrap);const toolLinks=el('nav','tool-links');toolLinks.setAttribute('aria-label','AI 簡報工具官方網站');[['NotebookLM','https://notebooklm.google.com/'],['Gamma','https://gamma.app/zh-tw'],['Canva','https://www.canva.com/zh_tw/']].forEach(([name,url])=>toolLinks.append(createResourceLink(name+' 官網 ↗',url)));body.append(toolLinks,createCanvaTeam());panels.append(createAIComparison(),section,createBananaX(),createLayoutLesson(),createImageEditing(),createAdvancedPrompts());box.append(panels);return box}
 DATA.stages.forEach((s,i)=>{const b=el('button','stagebtn');b.style.setProperty('--shade',s.color);b.dataset.manga=['✎','✧','◈','✓'][i];b.append(el('div','num',`STAGE 0${i+1}`),el('strong','',s.title+'｜'+s.question),el('span','',s.desc));b.addEventListener('click',()=>showStage(String(i)));overview.append(b)});overview.append(createThinkingTree());$('#toolsRoot').append(createTools());document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>showStage(b.dataset.nav)));showStage('all');

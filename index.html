@@ -213,14 +213,14 @@ function createAIComparison(){
  ['比較重點','Gemini（Antigravity）','ChatGPT（Codex）','Claude（Claude Code）'].forEach(text=>{const th=el('th','',text);th.scope='col';head.append(th)});thead.append(head);
  const tbody=el('tbody');
  const rows=[
+  ['對話 AI 入口',['開啟 Gemini ↗','https://gemini.google.com/'],['開啟 ChatGPT ↗','https://chatgpt.com/'],['開啟 Claude ↗','https://claude.ai/']],
   ['開發公司','Google','OpenAI','Anthropic'],
   ['入門切入點','Google 工具整合','主題討論與圖文創作','文件統整與文稿修訂'],
   ['簡報練習','搜尋主題、整理資料，搭配 Google 文件準備報告。','討論大綱、分析圖表，調整講稿或產生配圖。','統整文件、推敲論點與段落，修訂簡報講稿。'],
-  ['程式開發工具',['Antigravity ↗','https://antigravity.google/'],['Codex ↗','https://openai.com/codex/'],['Claude Code ↗','https://code.claude.com/docs/en/overview']],
   ['開發工具特色','代理可操作編輯器、終端機與瀏覽器，製作並檢查網頁。','協助撰寫、修改與檢查程式，完成專案中的開發任務。','讀取程式庫、修改檔案、執行指令，協助修正錯誤。'],
-  ['對話 AI 入口',['開啟 Gemini ↗','https://gemini.google.com/'],['開啟 ChatGPT ↗','https://chatgpt.com/'],['開啟 Claude ↗','https://claude.ai/']]
+  ['程式開發工具',['Antigravity ↗','https://antigravity.google/'],['Codex ↗','https://openai.com/codex/'],['Claude Code ↗','https://code.claude.com/docs/en/overview']]
  ];
- rows.forEach((row,i)=>{const tr=el('tr',i===1?'memory-row':'');row.forEach((value,j)=>{const cell=el(j===0?'th':'td');if(j===0)cell.scope='row';if(Array.isArray(value))cell.append(createResourceLink(value[0],value[1]));else cell.textContent=value;tr.append(cell)});tbody.append(tr)});
+ rows.forEach(row=>{const tr=el('tr',row[0]==='入門切入點'?'memory-row':'');row.forEach((value,j)=>{const cell=el(j===0?'th':'td');if(j===0)cell.scope='row';if(Array.isArray(value))cell.append(createResourceLink(value[0],value[1]));else cell.textContent=value;tr.append(cell)});tbody.append(tr)});
  const tfoot=el('tfoot'),footRow=el('tr'),foot=el('td','','上列情境是入門練習建議，三者的功能有許多重疊；功能與可用額度依方案及帳號而異。');foot.colSpan=4;footRow.append(foot);tfoot.append(footRow);table.append(thead,tbody,tfoot);wrap.append(table);
  const sources=el('p','resource-credit ai-source-links','官方說明：');
  [['Gemini','https://gemini.google/about/'],['ChatGPT','https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview'],['Claude','https://claude.com/product/overview']].forEach(([name,url],i)=>{if(i)sources.append(document.createTextNode(' · '));const a=el('a','',name+' ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',name+' 官方功能說明（另開新分頁）');sources.append(a)});

@@ -159,7 +159,10 @@
 .example-copy{margin-top:22px}
 .news-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 28px}
 .news-example{min-width:0;margin:0;background:#f8faf7;border:2px solid #d1d9ce;border-radius:16px;overflow:hidden}
-.news-example a{display:block}
+.news-photo{display:block;position:relative;container-type:inline-size}
+.news-face-mask{position:absolute;left:var(--face-x);top:var(--face-y);width:13%;aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);border-radius:50%;background:#ffd76b;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:13cqw;font-weight:400;line-height:1;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px #ffffffcc}
+.news-logo-mask{position:absolute;right:0;top:1%;width:24%;height:7.8%;background:#e5efe3;pointer-events:none}
+.news-source{display:block;margin-top:4px;font-size:28px;font-weight:500;line-height:1.5}
 .news-example img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#18231e}
 .news-example figcaption{padding:14px 18px;color:#435b50;font-size:28px;font-weight:800;line-height:1.5}
 @media(max-width:700px){.task-example summary{padding:16px 14px;gap:10px}.example-body{padding:18px 14px}.news-examples{grid-template-columns:1fr;gap:18px}}
@@ -183,9 +186,9 @@ function createPortfolioExample(title,prompt){
 function createNewsExamples(){
  const gallery=el('div','news-examples');gallery.setAttribute('aria-label','兩張新聞畫面版面診斷範例');
  [
- ['news-layout-example-1.webp','新聞畫面範例一：多組彩色標題、文字區塊與人物照片同時出現。','範例 01｜多重焦點'],
- ['news-layout-example-2.webp','新聞畫面範例二：密集標題、文字與圖像占滿背景。','範例 02｜資訊密集']
- ].forEach(([name,alt,caption])=>{const figure=el('figure','news-example'),link=el('a');link.href='./assets/'+name;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label','放大'+caption+'（另開新分頁）');const img=el('img');img.src='./assets/'+name;img.alt=alt;img.width=800;img.height=450;img.loading='lazy';img.decoding='async';link.append(img);figure.append(link,el('figcaption','',caption));gallery.append(figure)});
+ ['news-layout-example-1.webp','新聞畫面範例一：多組彩色標題、文字區塊與人物照片同時出現。','範例 01｜多重焦點','48.8%','23%'],
+ ['news-layout-example-2.webp','新聞畫面範例二：密集標題、文字與圖像占滿背景。','範例 02｜資訊密集','44.8%','23%']
+ ].forEach(([name,alt,caption,faceX,faceY])=>{const figure=el('figure','news-example'),photo=el('div','news-photo');photo.style.setProperty('--face-x',faceX);photo.style.setProperty('--face-y',faceY);const img=el('img');img.src='./assets/'+name;img.alt=alt+'中央人物臉部已用笑臉遮住，右上角台標已遮住。';img.width=800;img.height=450;img.loading='lazy';img.decoding='async';const face=el('span','news-face-mask','🙂'),logo=el('span','news-logo-mask');face.setAttribute('aria-hidden','true');logo.setAttribute('aria-hidden','true');photo.append(img,face,logo);const note=el('figcaption');note.append(el('span','',caption),el('span','news-source','資料來源：網路'));figure.append(photo,note);gallery.append(figure)});
  return gallery
 }
 
